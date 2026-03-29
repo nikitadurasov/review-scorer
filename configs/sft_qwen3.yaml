@@ -1,0 +1,54 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# SFT fine-tuning config — Qwen3-0.6B on ICLR 2026 reviews
+# Pass to train script: python scripts/train_sft.py --config configs/sft_qwen3.yaml
+# Any key below can be overridden via CLI flag, e.g. --learning_rate 1e-4
+# ──────────────────────────────────────────────────────────────────────────────
+
+model:
+  model_name: HuggingFaceTB/SmolLM2-135M-Instruct  # tiny model for debugging on CPU/MPS
+  torch_dtype: float32               # float32 | float16 | bfloat16 — bf16/fp16 unsupported on MPS
+  attn_implementation: sdpa         # eager | sdpa | flash_attention_2 — flash_attention_2 unsupported on MPS
+  use_qlora: false                   # true = 4-bit quantization (requires bitsandbytes)
+
+lora:
+  enabled: true
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    # - v_proj
+    # - o_proj
+    # - gate_proj
+    # - up_proj
+    # - down_proj
+  bias: none
+
+data:
+  train_file: notebooks/iclr_2026.json  # path relative to project root or absolute
+  val_split: 0.20                       # fraction held out for validation (0 = no eval)
+  max_seq_length: 512                  # reduced for debugging on MacBook Air
+
+training:
+  output_dir: runs/sft-qwen3
+  num_train_epochs: 3
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8       # effective batch = 1 * 8 = 8
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.03
+  lr_scheduler_type: cosine
+  weight_decay: 0.01
+  bf16: false                          # requires Ampere+ GPU; unsupported on MPS
+  fp16: false
+  gradient_checkpointing: true         # saves VRAM at cost of ~20% speed
+  logging_steps: 10
+  eval_strategy: epoch                 # no | steps | epoch
+  save_strategy: epoch
+  save_total_limit: 2
+  load_best_model_at_end: true
+  seed: 42
+  report_to: none                      # none | tensorboard | wandb
+  run_name: qwen3-iclr-sft             # W&B / TensorBoard run name
+  packing: false                       # true = pack short sequences (faster, needs care with chat template)

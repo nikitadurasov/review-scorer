@@ -1,0 +1,8 @@
+{
+    "0": "strong reject",
+    "2": "reject, not good enough",
+    "4": "marginally below the acceptance threshold. But would not mind if paper is accepted",
+    "6": "marginally above the acceptance threshold. But would not mind if paper is rejected",
+    "8": "accept, good paper (poster)",
+    "10": "strong accept, should be highlighted at the conference as spotlight or oral"
+}

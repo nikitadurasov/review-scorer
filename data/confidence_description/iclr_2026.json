@@ -1,0 +1,7 @@
+{
+    "1": "You are unable to assess this paper and have alerted the ACs to seek an opinion from different reviewers.",
+    "2": "You are willing to defend your assessment, but it is quite likely that you did not understand the central parts of the submission or that you are unfamiliar with some pieces of related work. Math/other details were not carefully checked.",
+    "3": "You are fairly confident in your assessment. It is possible that you did not understand some parts of the submission or that you are unfamiliar with some pieces of related work. Math/other details were not carefully checked.",
+    "4": "You are confident in your assessment, but not absolutely certain. It is unlikely, but not impossible, that you did not understand some parts of the submission or that you are unfamiliar with some pieces of related work.",
+    "5": "You are absolutely certain about your assessment. You are very familiar with the related work and checked the math/other details carefully."
+}
